@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calamar · MOLL</title>
+
+  <link rel="stylesheet" href="css/producte.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo-link" aria-label="Pàgina principal de Moll">
+      <img
+        class="logo"
+        src="imatges/estrellitadesanjuan-2.png"
+        alt="Moll"
+      >
+    </a>
+
+    <nav class="nav">
+      <a href="col·lecció.html">COL·LECCIÓ</a>
+      <a href="lamarca.html">LA MARCA</a>
+      <a href="bossa.html">BOSSA · 0</a>
+    </nav>
+  </header>
+
+
+  <!-- PRODUCTE -->
+  <main class="product-page">
+
+    <nav class="breadcrumb" aria-label="Camí de navegació">
+      <a href="index.html">PÀGINA PRINCIPAL</a> /
+      <a href="col·lecció.html">COL·LECCIÓ</a> /
+      <span aria-current="page">CALAMAR</span>
+    </nav>
+
+    <div class="product-top">
+      <h1 class="product-title">Calamar</h1>
+      <p class="product-ref">Ref.: Banyador 03</p>
+    </div>
+
+
+    <div class="product-layout">
+
+      <!-- COLUMNA ESQUERRA: GALERIA I PESTANYES -->
+      <div class="product-left">
+
+        <section class="gallery" aria-label="Imatges del producte">
+
+          <div class="gallery-thumbs">
+
+            <button class="thumb" type="button"
+              data-full="imatges/korea2.jpeg"
+              data-alt="Calamar, vista posterior">
+              <img src="imatges/korea2.jpeg" alt="Miniatura: vista posterior">
+            </button>
+
+            <button class="thumb" type="button"
+              data-full="imatges/korea3.jpeg"
+              data-alt="Calamar, detall del producte">
+              <img src="imatges/korea3.jpeg" alt="Miniatura: detall del producte">
+            </button>
+
+          </div>
+
+          <div class="gallery-main">
+            <img
+              id="main-image"
+              src="imatges/calamar.png"
+              alt="Banyador Calamar, vista frontal"
+            >
+          </div>
+
+        </section>
+
+
+        <!-- PESTANYES D'INFORMACIÓ -->
+        <section class="tabs">
+
+          <div class="tab-list" role="tablist" aria-label="Informació del producte">
+
+            <button class="tab-btn" type="button" role="tab"
+              id="tab-details" aria-selected="true"
+              aria-controls="panel-details">
+              DETALLS
+            </button>
+
+            <button class="tab-btn" type="button" role="tab"
+              id="tab-size" aria-selected="false"
+              aria-controls="panel-size">
+              GUIA DE TALLes
+            </button>
+
+            <button class="tab-btn" type="button" role="tab"
+              id="tab-composition" aria-selected="false"
+              aria-controls="panel-composition">
+              COMPOSICIÓ
+            </button>
+
+            <button class="tab-btn" type="button" role="tab"
+              id="tab-care" aria-selected="false"
+              aria-controls="panel-care">
+              CURA
+            </button>
+
+          </div>
+
+
+          <div class="tab-panel" id="panel-details" role="tabpanel"
+            aria-labelledby="tab-details">
+            <p>
+              El Calamar és un disseny asimètric inspirat en les formes
+              dels calamars i en les taques de tinta. Les obertures laterals
+              creen una silueta més atrevida i contemporània.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="panel-size" role="tabpanel"
+            aria-labelledby="tab-size" hidden>
+            <p>
+              Disponible en talles XS, S, M, L i XL.
+              Consulta la guia de talles per trobar la teva.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="panel-composition" role="tabpanel"
+            aria-labelledby="tab-composition" hidden>
+            <p>
+              Consulta l'etiqueta del producte per conèixer-ne
+              la composició exacta.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="panel-care" role="tabpanel"
+            aria-labelledby="tab-care" hidden>
+            <p>
+              Rentar a mà amb aigua freda. No utilitzar lleixiu.
+              Assecar a l'ombra i evitar el contacte directe amb
+              superfícies aspres.
+            </p>
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- COLUMNA DRETA: INFORMACIÓ I COMPRA -->
+      <section class="product-info" aria-label="Informació del producte">
+
+        <p class="product-description">
+          Asimètric inspirat en les formes dels calamars i en les taques
+          de tinta. Les obertures laterals creen una silueta més atrevida
+          i contemporània.
+        </p>
+
+        <p class="product-subtitle">BANYADOR · COL·LECCIÓ MOLL</p>
+
+
+        <form class="product-form" id="product-form" onsubmit="return false">
+
+          <fieldset class="option-group">
+            <legend class="option-title">Color: <strong id="color-name">Verd oliva</strong></legend>
+
+
+          <!-- TALLA -->
+          <div class="option-group">
+
+            <label class="option-title" for="talla">TALLA</label>
+
+            <select class="select" id="talla" name="talla">
+              <option value="">Selecciona una talla</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+
+          </div>
+
+
+          <!-- PREU I QUANTITAT -->
+          <div class="buy-row">
+
+            <p class="product-price-big">76’00 €</p>
+
+            <div class="quantity">
+              <button class="qty-btn" type="button" id="qty-minus"
+                aria-label="Reduir quantitat">−</button>
+
+              <span class="qty-value" id="quantity">1</span>
+
+              <button class="qty-btn" type="button" id="qty-plus"
+                aria-label="Augmentar quantitat">+</button>
+            </div>
+
+          </div>
+
+
+          <!-- BOTONS -->
+          <div class="buy-actions">
+
+            <button class="add-to-bag afegir-bossa" type="button"
+              data-id="calamar"
+              data-name="Calamar"
+              data-price="76.00"
+              data-image="imatges/calamar.png">
+              AFEGIR A LA BOSSA
+            </button>
+
+            <button class="wish" type="button"
+              aria-label="Afegir als preferits"
+              aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+              </svg>
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-main">
+
+      <section class="footer-newsletter" aria-label="Newsletter">
+
+        <a class="footer-brand" href="index.html">Moll</a>
+
+        <h2>
+          <a class="footer-newsletter-link" href="newsletter.html">
+            Subscriu-te al nostre newsletter!
+          </a>
+        </h2>
+
+        <form class="newsletter-form">
+
+          <label class="visually-hidden" for="newsletter-email">
+            Correu electrònic
+          </label>
+
+          <input
+            id="newsletter-email"
+            type="email"
+            name="email"
+            placeholder="Correu"
+          >
+
+        </form>
+
+      </section>
+
+
+      <nav class="footer-links" aria-label="Enllaços del peu de pàgina">
+        <a href="lamarca.html">Sobre nosaltres</a>
+        <a href="blog.html">Blog</a>
+        <a href="contacte.html">Contacte</a>
+      </nav>
+
+    </div>
+
+    <p class="footer-tagline">Fet a i per la Costa Brava</p>
+
+  </footer>
+
+
+  <!-- GALERIA, PESTANYES I INTERACCIONS -->
+  <script>
+
+    // GALERIA D'IMATGES
+    const mainImage = document.getElementById('main-image');
+    let busy = false;
+
+    document.querySelectorAll('.thumb').forEach(thumb => {
+
+      thumb.addEventListener('click', () => {
+
+        if (busy) return;
+        busy = true;
+
+        const thumbImg = thumb.querySelector('img');
+
+        const oldSrc = mainImage.getAttribute('src');
+        const oldAlt = mainImage.getAttribute('alt');
+
+        const newSrc = thumb.dataset.full;
+        const newAlt = thumb.dataset.alt;
+
+        const preload = new Image();
+        preload.src = newSrc;
+
+        const loaded = preload.decode
+          ? preload.decode().catch(() => {})
+          : Promise.resolve();
+
+        const faded = new Promise(resolve => setTimeout(resolve, 350));
+
+        mainImage.classList.add('is-changing');
+        thumbImg.classList.add('is-changing');
+
+        Promise.all([loaded, faded]).then(() => {
+
+          mainImage.src = newSrc;
+          mainImage.alt = newAlt;
+
+          thumb.dataset.full = oldSrc;
+          thumb.dataset.alt = oldAlt;
+
+          thumbImg.src = oldSrc;
+          thumbImg.alt = 'Miniatura: ' + oldAlt;
+
+          requestAnimationFrame(() => {
+            mainImage.classList.remove('is-changing');
+            thumbImg.classList.remove('is-changing');
+            busy = false;
+          });
+
+        });
+
+      });
+
+    });
+
+
+    // PESTANYES
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        tabButtons.forEach(tab => {
+          tab.setAttribute('aria-selected', 'false');
+        });
+
+        tabPanels.forEach(panel => {
+          panel.hidden = true;
+        });
+
+        button.setAttribute('aria-selected', 'true');
+
+        const panel = document.getElementById(
+          button.getAttribute('aria-controls')
+        );
+
+        panel.hidden = false;
+
+      });
+
+    });
+
+
+    // CANVI DE COLOR
+    const colorInputs = document.querySelectorAll('input[name="color"]');
+    const colorName = document.getElementById('color-name');
+
+    colorInputs.forEach(input => {
+
+      input.addEventListener('change', () => {
+        colorName.textContent = input.value;
+      });
+
+    });
+
+
+    // QUANTITAT
+    const quantity = document.getElementById('quantity');
+    const minus = document.getElementById('qty-minus');
+    const plus = document.getElementById('qty-plus');
+
+    minus.addEventListener('click', () => {
+
+      let value = parseInt(quantity.textContent);
+
+      if (value > 1) {
+        quantity.textContent = value - 1;
+      }
+
+    });
+
+    plus.addEventListener('click', () => {
+
+      let value = parseInt(quantity.textContent);
+
+      if (value < 10) {
+        quantity.textContent = value + 1;
+      }
+
+    });
+
+
+    // PREFERITS
+    const wishButton = document.querySelector('.wish');
+
+    wishButton.addEventListener('click', () => {
+
+      const active = wishButton.getAttribute('aria-pressed') === 'true';
+
+      wishButton.setAttribute('aria-pressed', String(!active));
+
+    });
+
+  </script>
+
+  <script src="js/cart.js"></script>
+  <script src="js/favorits.js"></script>
+
+
+
+<!-- =========================================
+     FOOTER MOLL
+========================================= -->
+
+<footer class="moll-footer">
+
+  <div class="footer-top">
+
+      <a href="#" class="footer-logo">MOLL</a>
+
+      <p class="footer-slogan">
+          ESTIU TOT L’ANY.<br>
+          MADE IN MEDITERRÀNIA.
+      </p>
+
+  </div>
+
+  <div class="footer-middle">
+
+      <div class="footer-column">
+          <h3>EXPLORA</h3>
+          <a href="#colleccio">Col·lecció</a>
+          <a href="#banyadors">Banyadors</a>
+          <a href="#accessoris">Accessoris</a>
+          <a href="#marca">La marca</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>AJUDA</h3>
+          <a href="#">Contacte</a>
+          <a href="#">Enviaments i devolucions</a>
+          <a href="#">Guia de talles</a>
+          <a href="#">Preguntes freqüents</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>SEGUEIX-NOS</h3>
+          <a href="https://www.instagram.com/" target="_blank">Instagram ↗</a>
+          <a href="https://www.pinterest.com/" target="_blank">Pinterest ↗</a>
+      </div>
+
+      <div class="footer-newsletter">
+          <h3>UNA MICA DE MOLL A LA TEVA SAFATA</h3>
+          <p>
+              Novetats, moments d'estiu i coses boniques.
+          </p>
+
+          <form class="newsletter-form">
+              <input
+                  type="email"
+                  placeholder="El teu correu electrònic"
+                  aria-label="El teu correu electrònic"
+                  required
+              >
+              <button type="submit">↗</button>
+          </form>
+      </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+      <span>© MOLL 2026</span>
+
+      <span>ESTIU TOT L’ANY</span>
+
+      <div class="footer-legal">
+          <a href="#">Privacitat</a>
+          <a href="#">Cookies</a>
+          <a href="#">Condicions</a>
+      </div>
+
+  </div>
+
+</footer>
+</body>
+</html>

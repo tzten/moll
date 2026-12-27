@@ -1,0 +1,656 @@
+/* =========================================================
+   MOLL — LA MARCA
+   Identitat compartida amb la portada i la col·lecció
+   ========================================================= */
+
+   :root {
+    --moll-beige: #E4D7C6;
+    --moll-black: #000000;
+    --moll-brown: #692705;
+    --moll-grey: #ABABAD;
+    --moll-olive: #BBB426;
+    --moll-blue: #0046C2;
+    --moll-orange: #FF9A00;
+    --moll-pink: #E30040;
+    --moll-paper: #F3F3F1;
+    --moll-ink: #000000;
+    --moll-muted: #71685f;
+    --moll-line: rgba(0, 0, 0, .22);
+    --moll-gutter: clamp(18px, 4vw, 64px);
+    --moll-ease: cubic-bezier(.22, .61, .36, 1);
+  }
+  
+  * { box-sizing: border-box; }
+  
+  html {
+    width: 100%;
+    margin: 0;
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px;
+  }
+  
+  body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--moll-paper);
+    color: var(--moll-ink);
+    font-family: Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  
+  /* HEADER — mateix tractament que la portada */
+  
+  .header {
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 60px;
+    padding: 0 var(--moll-gutter);
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .07);
+    background: rgba(243, 243, 241, .76);
+    color: #000;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, .025);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  
+  .logo-link {
+    display: flex;
+    flex: 0 0 38px;
+    align-items: center;
+    width: 38px;
+    text-decoration: none;
+  }
+  
+  .logo {
+    display: block;
+    width: 38px;
+    height: auto;
+    object-fit: contain;
+    filter: none;
+  }
+  
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.8vw, 38px);
+  }
+  
+  .nav a {
+    position: relative;
+    color: #000;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity .25s ease, color .25s ease;
+  }
+  
+  .nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: var(--moll-black);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .35s var(--moll-ease);
+  }
+  
+  .nav a:hover { opacity: .62; }
+  
+  .nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  
+  .nav a[aria-current="page"] { color: #000; }
+  .nav a[aria-current="page"]::after { transform: scaleX(1); }
+  .bag-count { font-size: 9px; opacity: .7; }
+  
+  /* CONTINGUT GENERAL */
+  
+  .brand-page {
+    width: min(92%, 1440px);
+    margin: 0 auto;
+    padding: clamp(112px, 13vw, 176px) 0 0;
+    color: var(--moll-ink);
+  }
+  
+  .brand-kicker {
+    margin: 0 0 22px;
+    color: var(--moll-brown);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .18em;
+  }
+  
+  .brand-title {
+    max-width: 1100px;
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: clamp(72px, 13vw, 190px);
+    font-weight: 400;
+    line-height: .82;
+    letter-spacing: -.085em;
+  }
+  
+  .brand-intro {
+    display: grid;
+    grid-template-columns: minmax(180px, .8fr) minmax(280px, 1.2fr);
+    gap: clamp(28px, 6vw, 90px);
+    align-items: end;
+    margin: clamp(70px, 9vw, 125px) 0 clamp(90px, 12vw, 160px);
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--moll-line);
+  }
+  
+  .brand-intro-label {
+    margin: 0;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .16em;
+  }
+  
+  .brand-lead {
+    max-width: 760px;
+    margin: 0;
+    color: var(--moll-ink);
+    font-size: clamp(28px, 3.6vw, 48px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -.055em;
+  }
+  
+  .brand-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+    gap: clamp(35px, 8vw, 120px);
+    padding: 0 0 clamp(90px, 12vw, 160px);
+  }
+  
+  .brand-story h2 {
+    max-width: 650px;
+    margin: 0;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 400;
+    line-height: .91;
+    letter-spacing: -.08em;
+  }
+  
+  .brand-copy {
+    max-width: 520px;
+    padding-top: 8px;
+  }
+  
+  .brand-copy p {
+    margin: 0 0 22px;
+    color: rgba(0,0,0,.72);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+  
+  /* FUNDADORS */
+  
+  .founders {
+    padding: 0 0 clamp(90px, 12vw, 160px);
+  }
+  
+  .founders-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+    gap: 36px;
+    align-items: end;
+    margin-bottom: clamp(28px, 4vw, 54px);
+  }
+  
+  .founders-heading h2 {
+    margin: 0;
+    font-size: clamp(48px, 6.8vw, 92px);
+    font-weight: 400;
+    line-height: .92;
+    letter-spacing: -.08em;
+  }
+  
+  .founders-heading p {
+    max-width: 390px;
+    margin: 0 0 4px;
+    color: var(--moll-muted);
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  
+  .founders-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(30px, 4vw, 58px) clamp(12px, 2vw, 28px);
+  }
+  
+  .founder-card { min-width: 0; }
+  
+  .founder-portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #E9E9E6;
+  }
+  
+  .founder-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .8s var(--moll-ease);
+  }
+  
+  .founder-portrait:hover img { transform: scale(1.035); }
+  
+  .founder-card h3 {
+    margin: 15px 0 6px;
+    font-size: clamp(15px, 1.35vw, 19px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+  }
+  
+  .founder-card p {
+    margin: 0;
+    color: #777;
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: .1em;
+  }
+  
+  /* FRASE EDITORIAL */
+  
+  .brand-note {
+    display: flex;
+    min-height: clamp(260px, 32vw, 440px);
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    margin: 0 calc((min(92vw, 1440px) - 100vw) / 2);
+    padding: clamp(55px, 8vw, 110px) var(--moll-gutter);
+    background: var(--moll-beige);
+    text-align: center;
+  }
+  
+  .brand-note p {
+    max-width: 1100px;
+    margin: 0;
+    color: var(--moll-black);
+    font-size: clamp(42px, 7.5vw, 112px);
+    font-weight: 400;
+    line-height: .94;
+    letter-spacing: -.085em;
+  }
+  
+  /* VALORS */
+  
+  .brand-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 44px);
+    padding: clamp(80px, 10vw, 135px) 0 30px;
+  }
+  
+  .brand-value {
+    padding-top: 16px;
+    border-top: 1px solid var(--moll-line);
+  }
+  
+  .brand-value span {
+    color: var(--moll-brown);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .15em;
+  }
+  
+  .brand-value h3 {
+    margin: 28px 0 12px;
+    font-size: clamp(20px, 2vw, 27px);
+    font-weight: 400;
+    letter-spacing: -.045em;
+  }
+  
+  .brand-value p {
+    max-width: 330px;
+    margin: 0;
+    color: var(--moll-muted);
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  
+  /* CTA */
+  
+  .brand-cta {
+    display: flex;
+    justify-content: flex-start;
+    padding: 55px 0 clamp(100px, 13vw, 170px);
+  }
+  
+  .brand-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 0 8px;
+    border: 0;
+    border-bottom: 1px solid var(--moll-black);
+    border-radius: 0;
+    color: var(--moll-black);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-decoration: none;
+    transition: gap .3s var(--moll-ease), opacity .25s ease;
+  }
+  
+  .brand-cta a::after {
+    content: "↗";
+    font-size: 14px;
+  }
+  
+  .brand-cta a:hover {
+    gap: 32px;
+    opacity: .6;
+  }
+  
+  /* FOOTER — mateix disseny que la portada */
+  
+  .moll-footer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin: 0;
+    padding: clamp(60px, 8vw, 110px) var(--moll-gutter) 25px;
+    background: var(--moll-paper);
+    color: var(--moll-black);
+    font-family: Helvetica, Arial, sans-serif;
+  }
+  
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: clamp(35px, 5vw, 65px);
+    border-bottom: 1px solid rgba(0,0,0,.22);
+  }
+  
+  .footer-logo {
+    color: var(--moll-black);
+    font-size: clamp(100px, 21vw, 290px);
+    font-weight: 800;
+    line-height: .72;
+    letter-spacing: -.11em;
+    text-decoration: none;
+    transition: color .3s ease;
+  }
+  
+  .footer-logo:hover { color: var(--moll-black); }
+  
+  .footer-slogan {
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: .14em;
+    line-height: 1.9;
+    text-align: right;
+  }
+  
+  .footer-middle {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.6fr;
+    gap: clamp(20px, 3vw, 45px);
+    padding: clamp(38px, 5vw, 65px) 0;
+  }
+  
+  .footer-column,
+  .footer-newsletter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .footer-column h3,
+  .footer-newsletter h3 {
+    margin: 0 0 18px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .16em;
+  }
+  
+  .footer-column a {
+    margin-bottom: 12px;
+    color: rgba(0,0,0,.68);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color .25s ease, transform .25s ease;
+  }
+  
+  .footer-column a:hover {
+    color: var(--moll-black);
+    transform: translateX(3px);
+  }
+  
+  .footer-newsletter p {
+    max-width: 290px;
+    margin: 0 0 20px;
+    color: rgba(0,0,0,.68);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  
+  .newsletter-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 380px;
+    border-bottom: 1px solid rgba(0,0,0,.45);
+  }
+  
+  .newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    outline: none;
+    border: 0;
+    background: transparent;
+    color: var(--moll-black);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  
+  .newsletter-form input::placeholder {
+    color: rgba(0,0,0,.48);
+  }
+  
+  .newsletter-form button {
+    padding: 10px 0 10px 15px;
+    border: 0;
+    background: transparent;
+    color: var(--moll-black);
+    font-size: 22px;
+    cursor: pointer;
+    transition: color .25s ease, transform .25s ease;
+  }
+  
+  .newsletter-form button:hover {
+    color: var(--moll-black);
+    transform: translate(3px,-3px);
+  }
+  
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,.18);
+    color: rgba(0,0,0,.58);
+    font-size: 9px;
+  }
+  
+  .footer-legal {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .footer-legal a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .footer-legal a:hover { color: var(--moll-black); }
+  
+  /* RESPONSIVE */
+  
+  @media (max-width: 900px) {
+    .brand-page { width: 92%; }
+    .brand-intro { gap: 30px; }
+    .founders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-middle { grid-template-columns: 1fr 1fr; row-gap: 42px; }
+    .footer-newsletter { grid-column: 1 / -1; }
+  }
+  
+  @media (max-width: 700px) {
+    :root { --moll-gutter: 18px; }
+  
+    .header { height: 60px; padding: 0 18px; }
+    .logo-link,
+    .logo { width: 34px; flex-basis: 34px; }
+    .nav { gap: 11px; }
+    .nav a { font-size: 8px; letter-spacing: .07em; }
+  
+    .brand-page {
+      width: 88%;
+      padding-top: 120px;
+    }
+  
+    .brand-kicker { margin-bottom: 18px; font-size: 8px; }
+    .brand-title { font-size: clamp(66px, 18vw, 120px); }
+  
+    .brand-intro {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin: 58px 0 78px;
+      padding-bottom: 22px;
+    }
+  
+    .brand-intro-label { font-size: 8px; }
+    .brand-lead { font-size: 27px; }
+  
+    .brand-story {
+      grid-template-columns: 1fr;
+      gap: 26px;
+      padding-bottom: 78px;
+    }
+  
+    .brand-story h2 { font-size: 48px; }
+    .brand-copy p { font-size: 14px; }
+  
+    .founders { padding-bottom: 78px; }
+  
+    .founders-heading {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+  
+    .founders-heading h2 { font-size: 48px; }
+    .founders-heading p { font-size: 11px; }
+  
+    .founders-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px 12px;
+    }
+  
+    .founder-card h3 { margin-top: 12px; font-size: 15px; }
+    .founder-card p { font-size: 7px; }
+  
+    .brand-note {
+      min-height: 240px;
+      margin-left: -6.82vw;
+      margin-right: -6.82vw;
+      padding: 55px 18px;
+    }
+  
+    .brand-note p { font-size: clamp(42px, 11vw, 64px); }
+  
+    .brand-values {
+      grid-template-columns: 1fr;
+      gap: 34px;
+      padding-top: 70px;
+    }
+  
+    .brand-value h3 { margin-top: 18px; }
+  
+    .brand-cta { padding: 42px 0 85px; }
+  
+    .moll-footer { padding: 55px 18px 22px; }
+  
+    .footer-top {
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 34px;
+    }
+  
+    .footer-logo { font-size: clamp(112px, 29vw, 160px); }
+    .footer-slogan { text-align: left; }
+  
+    .footer-middle {
+      grid-template-columns: 1fr 1fr;
+      gap: 34px 18px;
+      padding: 38px 0;
+    }
+  
+    .footer-newsletter { grid-column: 1 / -1; }
+  
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+  
+    .footer-legal {
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  }
+  
+  @media (max-width: 390px) {
+    .nav { gap: 8px; }
+    .nav a { font-size: 7px; }
+    .founder-card p { font-size: 6.5px; }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  
+    *,
+    *::before,
+    *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }

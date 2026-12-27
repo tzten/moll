@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOLL</title>
+
+    <link rel="stylesheet" href="css/col·lecció.css">
+    <link rel="stylesheet" href="https://use.typekit.net/ccy2jjh.css">
+</head>
+
+<body class="page-collection">
+
+        <!-- HEADER -->
+        <header class="header">
+          <a href="#" class="brand-name" aria-label="MOLL, inici">
+              <img src="imatges/IsotipMoll.png" alt="MOLL">
+          </a>
+        
+
+          <nav class="navigation">
+              <a href="col·lecció.html">col·lecció</a>
+              <a href="lamarca.html">la marca</a>
+              <a href="favorits.html">favorits</a>
+              <a href="bossa.html">bossa <span class="bag-count">(0)</span></a>
+          </nav>
+      </header>
+
+  <main>
+    <section class="intro">
+      <h1>Col·lecció</h1>
+    </section>
+
+    <div class="toolbar">
+      <nav class="category-nav" aria-label="Categories de productes">
+        <a href="?categoria=tot" class="is-active" data-categoria-link="tot" aria-current="true">
+          TOT <span data-count="tot">0</span>
+        </a>
+        <a href="?categoria=bikinis" data-categoria-link="bikinis">
+          BIKINIS <span data-count="bikinis">0</span>
+        </a>
+        <a href="?categoria=banyadors" data-categoria-link="banyadors">
+          BANYADORS <span data-count="banyadors">0</span>
+        </a>
+        <a href="?categoria=accessoris" data-categoria-link="accessoris">
+          ACCESSORIS <span data-count="accessoris">0</span>
+        </a>
+      </nav>
+
+      <div class="toolbar-tools">
+        <div class="search" id="search">
+          <button class="search-toggle" type="button" aria-label="Cerca productes"
+                  aria-expanded="false" aria-controls="search-input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/>
+              <path d="M15.5 15.5L21 21"/>
+            </svg>
+          </button>
+          <input class="search-input" id="search-input" type="search"
+                 placeholder="Cerca un producte" autocomplete="off" aria-label="Cerca productes">
+        </div>
+
+      <div class="sort">
+        <label class="sort-label" for="sort-select">ORDENA PER</label>
+        <select class="sort-select" id="sort-select">
+          <option value="destacats">Destacats</option>
+          <option value="preu-asc">Preu: de menys a més</option>
+          <option value="preu-desc">Preu: de més a menys</option>
+          <option value="nom">Nom: A–Z</option>
+        </select>
+      </div>
+      </div>
+    </div>
+
+    <section class="product-grid" id="tot" aria-label="Productes">
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="producte1.html">
+          <img src="imatges/korea2.jpeg" alt="Pescadito">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Pescadito</h3>
+        <p class="product-price">69,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="pescadito"
+                data-name="Pescadito"
+                data-price="69"
+                data-image="imatges/korea2.jpeg">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="calamar.html">
+          <img src="imatges/calamar.png" alt="Calamar">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Calamar</h3>
+        <p class="product-price">76,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="calamar"
+                data-name="Calamar"
+                data-price="76"
+                data-image="imatges/calamar.png">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="fuet.html">
+          <img src="imatges/fuet.png" alt="Fuet">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Fuet</h3>
+        <p class="product-price">89,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="fuet"
+                data-name="Fuet"
+                data-price="89"
+                data-image="imatges/fuet.png">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="cafeambgel.html">
+          <img src="imatges/cafeambgel.png" alt="Cafè amb gel">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Cafè amb gel</h3>
+        <p class="product-price">74,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="cafe-amb-gel"
+                data-name="Cafè amb gel"
+                data-price="74"
+                data-image="imatges/cafeambgel.png">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="cervesa.html">
+          <img src="imatges/cervesa.png" alt="Cervesa">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Cervesa</h3>
+        <p class="product-price">78,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="cervesa"
+                data-name="Cervesa"
+                data-price="78"
+                data-image="imatges/cervesa.png">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="accessoris">
+        <a class="product-image" href="mantelltaula.html">
+          <img src="imatges/mantelltaula.png" alt="Mantell de taula">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Mantell de taula</h3>
+        <p class="product-price">79,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="mantell-de-taula"
+                data-name="Mantell de taula"
+                data-price="79"
+                data-image="imatges/mantelltaula.png">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="banyadors">
+        <a class="product-image" href="safataplata.html">
+          <img src="imatges/safataplata.png" alt="Safata de plata">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Safata de plata</h3>
+        <p class="product-price">89,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="safata-de-plata"
+                data-name="Safata de plata"
+                data-price="89"
+                data-image="imatges/safataplata.png">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="#producte-4">
+          <img src="imatges/producte-04.jpg" alt="Detall del top triangular">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Top triangular</h3>
+        <p class="product-price">45,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="top-triangular-4"
+                data-name="Top triangular"
+                data-price="45"
+                data-image="imatges/producte-04.jpg">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="#producte-3">
+          <img src="imatges/producte-03.jpg" alt="Top triangular en color xocolata">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Top triangular</h3>
+        <p class="product-price">45,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="top-triangular-3"
+                data-name="Top triangular"
+                data-price="45"
+                data-image="imatges/producte-03.jpg">
+          Afegeix a la bossa
+        </button>
+      </article>
+
+      <article class="product-card" data-categoria="bikinis">
+        <a class="product-image" href="#producte-4">
+          <img src="imatges/producte-04.jpg" alt="Detall del top triangular">
+        </a>
+        <p class="product-brand">SA RIERA · XOCOLATA</p>
+        <h3 class="product-name">Top triangular</h3>
+        <p class="product-price">45,00 EUR</p>
+        <button class="product-button obrir-popup" type="button"
+                data-id="top-triangular-4"
+                data-name="Top triangular"
+                data-price="45"
+                data-image="imatges/producte-04.jpg">
+          Afegeix a la bossa
+        </button>
+      </article>
+    </section>
+
+    <p class="empty-message" id="empty-message" hidden>
+      No hi ha cap producte en aquesta categoria.
+    </p>
+
+    <p class="empty-message" id="search-empty" hidden>
+      No hem trobat cap producte per a «<span id="search-term"></span>».
+    </p>
+  </main>
+
+
+<!-- =========================================
+     FOOTER MOLL
+========================================= -->
+
+<footer class="moll-footer">
+
+  <div class="footer-top">
+
+      <a href="#" class="footer-logo">MOLL</a>
+
+      <p class="footer-slogan">
+          ESTIU TOT L’ANY.<br>
+          MADE IN MEDITERRÀNIA.
+      </p>
+
+  </div>
+
+  <div class="footer-middle">
+
+      <div class="footer-column">
+          <h3>EXPLORA</h3>
+          <a href="#colleccio">Col·lecció</a>
+          <a href="#banyadors">Banyadors</a>
+          <a href="#accessoris">Accessoris</a>
+          <a href="#marca">La marca</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>AJUDA</h3>
+          <a href="#">Contacte</a>
+          <a href="#">Enviaments i devolucions</a>
+          <a href="#">Guia de talles</a>
+          <a href="#">Preguntes freqüents</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>SEGUEIX-NOS</h3>
+          <a href="https://www.instagram.com/" target="_blank">Instagram ↗</a>
+          <a href="https://www.pinterest.com/" target="_blank">Pinterest ↗</a>
+      </div>
+
+      <div class="footer-newsletter">
+          <h3>UNA MICA DE MOLL A LA TEVA SAFATA</h3>
+          <p>
+              Novetats, moments d'estiu i coses boniques.
+          </p>
+
+          <form class="newsletter-form">
+              <input
+                  type="email"
+                  placeholder="El teu correu electrònic"
+                  aria-label="El teu correu electrònic"
+                  required
+              >
+              <button type="submit">↗</button>
+          </form>
+      </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+      <span>© MOLL 2026</span>
+
+      <span>ESTIU TOT L’ANY</span>
+
+      <div class="footer-legal">
+          <a href="#">Privacitat</a>
+          <a href="#">Cookies</a>
+          <a href="#">Condicions</a>
+      </div>
+
+  </div>
+
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/popup.js"></script>
+<script src="js/filtres.js"></script>
+<script src="js/cerca.js"></script>
+<script src="js/favorits.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pescadito · MOLL</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/producte.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo-link" aria-label="Pàgina principal de Moll">
+      <img class="logo" src="imatges/estrellitadesanjuan-2.png" alt="Moll">
+    </a>
+    <nav class="nav">
+      <a href="col·lecció.html">COL·LECCIÓ</a>
+      <a href="lamarca.html">LA MARCA</a>
+            <a href="favorits.html" aria-current="page">FAVORITS</a>
+
+      <a href="bossa.html">BOSSA · 0</a>
+    </nav>
+  </header>
+
+  <main class="product-page">
+
+    <nav class="breadcrumb" aria-label="Camí de navegació">
+      <a href="index.html">PÀGINA PRINCIPAL</a> /
+      <a href="col·lecció.html">COL·LECCIÓ</a> /
+      <span aria-current="page">PESCADITO</span>
+    </nav>
+
+    <!-- TÍTOL GRAN + REFERÈNCIA -->
+    <div class="product-top">
+      <h1 class="product-title">Pescadito</h1>
+      <p class="product-ref">Ref.: Bikini 03</p>
+    </div>
+
+    <div class="product-layout">
+
+      <!-- COLUMNA ESQUERRA: GALERIA + PESTANYES -->
+      <div class="product-left">
+
+        <section class="gallery" aria-label="Imatges del producte">
+          <div class="gallery-thumbs">
+            <button class="thumb" type="button" data-full="imatges/korea2.jpeg" data-alt="Bikini 03, vista posterior">
+              <img src="imatges/korea2.jpeg" alt="Miniatura: vista posterior">
+            </button>
+            <button class="thumb" type="button" data-full="imatges/korea3.jpeg" data-alt="Bikini 03 en color xocolata">
+              <img src="imatges/korea3.jpeg" alt="Miniatura: color xocolata">
+            </button>
+          </div>
+
+          <div class="gallery-main">
+            <img id="main-image" src="imatges/korea1.jpeg" alt="Bikini 03, vista frontal">
+          </div>
+        </section>
+
+        <section class="tabs" aria-label="Més informació">
+          <div class="tab-list" role="tablist">
+            <button class="tab-btn" role="tab" type="button" id="tab-detalls" aria-controls="panel-detalls" aria-selected="true">Detalls</button>
+            <button class="tab-btn" role="tab" type="button" id="tab-talles" aria-controls="panel-talles" aria-selected="false">Guia de talles</button>
+            <button class="tab-btn" role="tab" type="button" id="tab-composicio" aria-controls="panel-composicio" aria-selected="false">Composició</button>
+            <button class="tab-btn" role="tab" type="button" id="tab-cura" aria-controls="panel-cura" aria-selected="false">Cura</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-detalls" aria-labelledby="tab-detalls">
+            <p>Top de línies amb estampat a fuet del bo amb una braga fina que s’adapt al cos.</p>
+            <p>Top triangular + calçeta clàssica.</p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-talles" aria-labelledby="tab-talles" hidden>
+            <p>Aquí va la taula de talles (XS, S, M, L, XL).</p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-composicio" aria-labelledby="tab-composicio" hidden>
+            <p>Fet amb teixit reciclat.</p>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-cura" aria-labelledby="tab-cura" hidden>
+            <p>Rentar a mà amb aigua freda. No usar lleixiu. Assecar a l’ombra.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA DRETA: INFORMACIÓ -->
+      <section class="product-info" aria-label="Informació del producte">
+
+        <p class="product-description">
+          Top de línies amb estampat a fuet del bo amb una braga fina que s’adapt al cos.
+          Fet amb teixit reciclat.
+        </p>
+        <p class="product-subtitle">TOP TRIANGULAR + CALÇETA CLÀSSICA</p>
+
+        <form class="product-form" id="product-form" onsubmit="return false">
+          <fieldset class="option-group">
+            <legend class="option-title">Color: <strong id="color-name">Verd oliva</strong></legend>
+
+
+          <div class="option-group">
+            <label class="option-title" for="talla">Talla:</label>
+            <select class="select" id="talla">
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+
+          <div class="buy-row">
+            <p class="product-price-big">45’99 €</p>
+
+            <div class="quantity">
+              <span class="option-title">Quantitat:</span>
+              <button class="qty-btn" type="button" id="qty-minus" aria-label="Una unitat menys">−</button>
+              <input class="qty-value" id="quantity" type="text" value="1" readonly aria-label="Quantitat">
+              <button class="qty-btn" type="button" id="qty-plus" aria-label="Una unitat més">+</button>
+            </div>
+          </div>
+
+          <div class="buy-actions">
+            <button class="add-to-bag afegir-bossa" type="button"
+                    data-id="pescadito"
+                    data-name="Pescadito"
+                    data-price="45.99"
+                    data-image="imatges/korea1.jpeg">
+              Afegir a la bossa
+            </button>
+
+            <button class="wish" id="wish" type="button" aria-pressed="false" aria-label="Afegir a preferits">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.9 1.2 5.6 3.3 1.7-2.1 3.5-3.3 5.6-3.3 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/>
+              </svg>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <section class="footer-newsletter" aria-label="Newsletter">
+        <a class="footer-brand" href="index.html">Moll</a>
+
+        <h2>
+          <a class="footer-newsletter-link" href="newsletter.html">
+            Subscriu-te al nostre newsletter!
+          </a>
+        </h2>
+
+        <form class="newsletter-form">
+          <label class="visually-hidden" for="newsletter-email">Correu electrònic</label>
+          <input id="newsletter-email" type="email" name="email" placeholder="Correu">
+        </form>
+      </section>
+
+      <nav class="footer-links" aria-label="Enllaços del peu de pàgina">
+        <a href="lamarca.html">Sobre nosaltres</a>
+        <a href="blog.html">Blog</a>
+        <a href="contacte.html">Contacte</a>
+      </nav>
+    </div>
+
+    <p class="footer-tagline">Fet a i per la Costa Brava</p>
+  </footer>
+
+  <script>
+    /* ---------- Galeria: intercanvi d'imatge amb fosa ---------- */
+    const mainImage = document.getElementById('main-image');
+    let busy = false;
+
+    document.querySelectorAll('.thumb').forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+
+        const thumbImg = thumb.querySelector('img');
+        const oldSrc = mainImage.getAttribute('src');
+        const oldAlt = mainImage.getAttribute('alt');
+        const newSrc = thumb.dataset.full;
+        const newAlt = thumb.dataset.alt;
+
+        const preload = new Image();
+        preload.src = newSrc;
+        const loaded = preload.decode ? preload.decode().catch(() => {}) : Promise.resolve();
+        const faded = new Promise(resolve => setTimeout(resolve, 350));
+
+        mainImage.classList.add('is-changing');
+        thumbImg.classList.add('is-changing');
+
+        Promise.all([loaded, faded]).then(() => {
+          mainImage.src = newSrc;
+          mainImage.alt = newAlt;
+
+          thumb.dataset.full = oldSrc;
+          thumb.dataset.alt = oldAlt;
+          thumbImg.src = oldSrc;
+          thumbImg.alt = 'Miniatura: ' + oldAlt;
+
+          requestAnimationFrame(() => {
+            mainImage.classList.remove('is-changing');
+            thumbImg.classList.remove('is-changing');
+            busy = false;
+          });
+        });
+      });
+    });
+
+    /* ---------- Pestanyes ---------- */
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+        panels.forEach(p => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      });
+    });
+
+    /* ---------- Nom del color triat ---------- */
+    const colorName = document.getElementById('color-name');
+    document.querySelectorAll('input[name="color"]').forEach(radio => {
+      radio.addEventListener('change', () => { colorName.textContent = radio.value; });
+    });
+
+    /* ---------- Quantitat ---------- */
+    const qty = document.getElementById('quantity');
+    document.getElementById('qty-minus').addEventListener('click', () => {
+      qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) - 1);
+    });
+    document.getElementById('qty-plus').addEventListener('click', () => {
+      qty.value = Math.min(10, (parseInt(qty.value, 10) || 1) + 1);
+    });
+
+    /* ---------- Cor (preferits) ---------- */
+    const wish = document.getElementById('wish');
+    wish.addEventListener('click', () => {
+      const on = wish.getAttribute('aria-pressed') === 'true';
+      wish.setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+  </script>
+
+
+<!-- =========================================
+     FOOTER MOLL
+========================================= -->
+
+<footer class="moll-footer">
+
+  <div class="footer-top">
+
+      <a href="#" class="footer-logo">MOLL</a>
+
+      <p class="footer-slogan">
+          ESTIU TOT L’ANY.<br>
+          MADE IN MEDITERRÀNIA.
+      </p>
+
+  </div>
+
+  <div class="footer-middle">
+
+      <div class="footer-column">
+          <h3>EXPLORA</h3>
+          <a href="#colleccio">Col·lecció</a>
+          <a href="#banyadors">Banyadors</a>
+          <a href="#accessoris">Accessoris</a>
+          <a href="#marca">La marca</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>AJUDA</h3>
+          <a href="#">Contacte</a>
+          <a href="#">Enviaments i devolucions</a>
+          <a href="#">Guia de talles</a>
+          <a href="#">Preguntes freqüents</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>SEGUEIX-NOS</h3>
+          <a href="https://www.instagram.com/" target="_blank">Instagram ↗</a>
+          <a href="https://www.pinterest.com/" target="_blank">Pinterest ↗</a>
+      </div>
+
+      <div class="footer-newsletter">
+          <h3>UNA MICA DE MOLL A LA TEVA SAFATA</h3>
+          <p>
+              Novetats, moments d'estiu i coses boniques.
+          </p>
+
+          <form class="newsletter-form">
+              <input
+                  type="email"
+                  placeholder="El teu correu electrònic"
+                  aria-label="El teu correu electrònic"
+                  required
+              >
+              <button type="submit">↗</button>
+          </form>
+      </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+      <span>© MOLL 2026</span>
+
+      <span>ESTIU TOT L’ANY</span>
+
+      <div class="footer-legal">
+          <a href="#">Privacitat</a>
+          <a href="#">Cookies</a>
+          <a href="#">Condicions</a>
+      </div>
+
+  </div>
+
+</footer>
+  <script src="js/cart.js"></script>
+  <script src="js/favorits.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorits · MOLL</title>
+  <link rel="stylesheet" href="css/favorits.css">
+  <link rel="stylesheet" href="https://use.typekit.net/ccy2jjh.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo-link" aria-label="Pàgina principal de Moll">
+      <img class="logo" src="imatges/IsotipMoll.png" alt="Moll">
+    </a>
+    <nav class="nav">
+      <a href="col·lecció.html">COL·LECCIÓ</a>
+      <a href="lamarca.html">LA MARCA</a>
+      <a href="favorits.html" aria-current="page">FAVORITS</a>
+      <a href="bossa.html">BOSSA · 0</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Favorits</h1>
+      <h2>Les peces que t'han agradat</h2>
+    </section>
+    <section class="product-grid" id="favorites-grid" aria-label="Productes favorits"></section>
+    <p class="empty-message" id="favorites-empty" hidden>Encara no tens productes favorits.</p>
+  </main>
+
+
+<!-- =========================================
+     FOOTER MOLL
+========================================= -->
+
+<footer class="moll-footer">
+
+  <div class="footer-top">
+
+      <a href="#" class="footer-logo">MOLL</a>
+
+      <p class="footer-slogan">
+          ESTIU TOT L’ANY.<br>
+          MADE IN MEDITERRÀNIA.
+      </p>
+
+  </div>
+
+  <div class="footer-middle">
+
+      <div class="footer-column">
+          <h3>EXPLORA</h3>
+          <a href="#colleccio">Col·lecció</a>
+          <a href="#banyadors">Banyadors</a>
+          <a href="#accessoris">Accessoris</a>
+          <a href="#marca">La marca</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>AJUDA</h3>
+          <a href="#">Contacte</a>
+          <a href="#">Enviaments i devolucions</a>
+          <a href="#">Guia de talles</a>
+          <a href="#">Preguntes freqüents</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>SEGUEIX-NOS</h3>
+          <a href="https://www.instagram.com/" target="_blank">Instagram ↗</a>
+          <a href="https://www.pinterest.com/" target="_blank">Pinterest ↗</a>
+      </div>
+
+      <div class="footer-newsletter">
+          <h3>UNA MICA DE MOLL A LA TEVA SAFATA</h3>
+          <p>
+              Novetats, moments d'estiu i coses boniques.
+          </p>
+
+          <form class="newsletter-form">
+              <input
+                  type="email"
+                  placeholder="El teu correu electrònic"
+                  aria-label="El teu correu electrònic"
+                  required
+              >
+              <button type="submit">↗</button>
+          </form>
+      </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+      <span>© MOLL 2026</span>
+
+      <span>ESTIU TOT L’ANY</span>
+
+      <div class="footer-legal">
+          <a href="#">Privacitat</a>
+          <a href="#">Cookies</a>
+          <a href="#">Condicions</a>
+      </div>
+
+  </div>
+
+</footer>
+  <script src="js/cart.js"></script>
+  <script src="js/popup.js"></script>
+  <script src="js/favorits.js"></script>
+</body>
+</html>

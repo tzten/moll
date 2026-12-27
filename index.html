@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOLL — Estiu compartit</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+        {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+        }
+        </script>
+    
+</head>
+
+<body class="moll-home">
+
+    <!-- PORTADA -->
+    <section class="hero">
+        <!-- LOGO MOLL BOUNCING -->
+<canvas id="moll-bouncing-logo"></canvas>
+
+
+        <!-- ANIMACIÓ D'AIGUA -->
+        <canvas id="water" tabindex="0" aria-label="Aigua interactiva"></canvas>
+        <p id="error" role="alert" hidden></p>
+
+        <!-- HEADER -->
+        <header class="header">
+            <a href="#" class="brand-name" aria-label="MOLL, inici">
+                <img src="imatges/IsotipMoll.png" alt="MOLL">
+            </a>
+          
+
+            <nav class="navigation">
+                <a href="col·lecció.html">col·lecció</a>
+                <a href="lamarca.html">la marca</a>
+                <a href="favorits.html">favorits</a>
+                <a href="bossa.html">bossa <span class="bag-count">(0)</span></a>
+            </nav>
+        </header>
+
+    </section><!-- MOLL — EDITORIAL CAMPAIGN -->
+
+<section class="moll-campaign-hero">
+
+    <div class="campaign-hero-image">
+        <img
+            src="imatges/campanya-model.jpg"
+            alt="Campanya editorial MOLL"
+        >
+    </div>
+
+    <div class="campaign-hero-content">
+
+        <div class="campaign-hero-text">
+
+            <p class="campaign-hero-title">
+                L'estiu.<br>
+                Sense pressa.
+            </p>
+
+            <p class="campaign-hero-description">
+                MOLL és una marca de banyadors i complements inspirada en la cultura 
+                de la sobretaula de la Costa Brava, especialment en aquells moments 
+                d’estiu en què ens reunim amb amics o familiars per menjar, prendre 
+                alguna cosa i compartir temps sense pressa. 
+            </p>
+
+            <a href="col·lecció.html" class="campaign-hero-button">
+                DESCOBREIX LA COL·LECCIÓ
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VÍDEO DESPRÉS DE LES CATEGORIES -->
+<section class="moll-video">
+    <video
+        class="moll-video-content"
+        autoplay
+        muted
+        loop
+        playsinline>
+        <source src="imatges/video.mp4" type="video/mp4">
+    </video>
+    <div class="moll-video-caption">
+      <span>MOLL · MOMENTS D'ESTIU</span>
+      <span>01 — MEDITERRANI</span>
+    </div>
+  </section>
+
+
+
+<!-- CATEGORIES: DIRECTORI VISUAL -->
+<section class="moll-categories moll-category-directory" id="colleccio">
+  <div class="directory-layout">
+    <div class="directory-links">
+      <a href="col·lecció.html#banyadors"><span>Banyadors</span><span>↗</span></a>
+      <a href="col·lecció.html#bikinis"><span>Bikinis</span><span>↗</span></a>
+      <a href="col·lecció.html#accessoris"><span>Accessoris</span><span>↗</span></a>
+      <a href="lamarca.html"><span>L’univers MOLL</span><span>↗</span></a>
+    </div>
+    <a class="directory-image" href="col·lecció.html" aria-label="Descobreix la col·lecció MOLL">
+      <img src="./imatges/banyadors.jpg" alt="Banyadors de la col·lecció MOLL">
+    </a>
+  </div>
+</section>
+
+
+
+    <!-- MOLL — BLOC EDITORIAL DIVIDIT -->
+
+    <section class="moll-split-feature">
+
+        <div class="split-image">
+            <img
+                src="./imatges/water.JPG"
+                alt="Moments d'estiu al Mediterrani"
+            >
+        </div>
+
+        <div class="split-content" aria-label="Objecte tridimensional de la identitat MOLL">
+
+            <span class="split-label">UNA IDENTITAT, MOLTES FORMES </span>
+            <div id="moll3d-scene"></div>
+        
+            <video
+                id="moll-camera"
+                autoplay
+                playsinline
+                muted
+            ></video>
+        
+        
+        </div>
+    </section>
+
+
+
+<!-- MOLL — CARRUSEL EDITORIAL DE FOTOGRAFIES -->
+<section class="moll-new" id="estiu-moll" aria-labelledby="moll-new-title">
+  <div class="moll-new-header">
+    <div class="moll-new-title-wrap">
+      <h2 id="moll-new-title">MOLL, EN EL DIA A DIA</h2>
+    </div>
+    
+  </div>
+
+  <div class="moll-new-track" id="mollNewTrack" tabindex="0" aria-label="Galeria de fotografies MOLL">
+    <article class="moll-new-card">
+      <div class="moll-new-image"><img src="./imatges/moll-moment1.jpg" alt="Fotografia editorial MOLL, moment d'estiu" loading="lazy"></div>
+      <div class="moll-new-info"><span>01</span></div>
+    </article>
+    <article class="moll-new-card">
+      <div class="moll-new-image"><img src="./imatges/moll-moment2.jpg" alt="Inspiració mediterrània MOLL" loading="lazy"></div>
+      <div class="moll-new-info"><span>02</span></div>
+    </article>
+    <article class="moll-new-card">
+      <div class="moll-new-image"><img src="./imatges/moll-moment3.jpg" alt="Detall de la col·lecció MOLL" loading="lazy"></div>
+      <div class="moll-new-info"><span>03</span></div>
+    </article>
+    <article class="moll-new-card">
+      <div class="moll-new-image"><img src="./imatges/moll-moment4.jpg" alt="MOLL lifestyle a l'estiu" loading="lazy"></div>
+      <div class="moll-new-info"><span>04</span></div>
+    </article>
+    <article class="moll-new-card">
+      <div class="moll-new-image"><img src="./imatges/moll-moment5.jpg" alt="Un dia d'estiu amb MOLL" loading="lazy"></div>
+      <div class="moll-new-info"><span>05</span></div>
+    </article>
+    <article class="moll-new-card">
+      <div class="moll-new-image"><img src="./imatges/moll-moment6.jpg" alt="La col·lecció MOLL en un entorn mediterrani" loading="lazy"></div>
+      <div class="moll-new-info"><span>06</span></div>
+    </article>
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     FOOTER MOLL
+========================================= -->
+
+<footer class="moll-footer">
+
+  <div class="footer-top">
+
+      <a href="#" class="footer-logo">MOLL</a>
+
+      <p class="footer-slogan">
+          NO TENIM PRESSA<br>
+          INSPIRAT EN EL MEDITERRANI.
+      </p>
+
+  </div>
+
+  <div class="footer-middle">
+
+      <div class="footer-column">
+          <h3>EXPLORA</h3>
+          <a href="col·lecció.html">Col·lecció</a>
+          <a href="lamarca.html">La marca</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>AJUDA</h3>
+          <a href="#">Contacte</a>
+          <a href="#">Enviaments i devolucions</a>
+          <a href="#">Preguntes freqüents</a>
+      </div>
+
+      <div class="footer-column">
+          <h3>SEGUEIX-NOS</h3>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+
+      <div class="footer-newsletter">
+          <h3>NO ET PERDIS RES</h3>
+          <p>
+              Novetats, moments d'estiu i coses boniques.
+          </p>
+
+          <form class="newsletter-form">
+              <input
+                  type="email"
+                  placeholder="El teu correu electrònic"
+                  aria-label="El teu correu electrònic"
+                  required
+              >
+              <button type="submit">↗</button>
+          </form>
+      </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+      <span>© MOLL 2026</span>
+
+      <span>NO TENIM PRESSA</span>
+
+      <div class="footer-legal">
+          <a href="#">Privacitat</a>
+          <a href="#">Cookies</a>
+          <a href="#">Condicions</a>
+      </div>
+
+  </div>
+
+</footer>
+
+
+    <script type="module" src="js/script.js"></script>
+    <script src="js/scroll-animation.js" defer></script>
+    <script type="module" src="./js/moll-3d.js"></script>
+    <script src="js/moll-bouncing-logo.js"></script>
+
+</body>
+</html>

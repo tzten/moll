@@ -1,0 +1,544 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f3f3f1;
+    color: #111111;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(243, 243, 241, 0.12);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.logo {
+    width: 24px;
+    height: auto;
+    display: block;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #111;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    opacity: 0.45;
+}
+
+.dissenyat {
+    width: 85%;
+    margin: 0 auto;
+    padding: 120px 0 180px;
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+
+    align-items: center;
+    gap: 60px;
+}
+
+
+/* IMATGE */
+
+.dissenyat-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.dissenyat-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+ 
+/* TEXT */
+
+.dissenyat-text {
+    align-self: center;
+}
+
+.dissenyat-text p {
+    margin: 0 0 45px 0;
+    font-family: "p22-declaration-pro", serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+
+.dissenyat-text h2 {
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 46px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .dissenyat {
+        width: 90%;
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 80px 0 100px;
+    }
+
+    .dissenyat-text p {
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .dissenyat-text h2 {
+        font-size: 42px;
+    }
+}
+
+/* =========================
+   CONNEXIÓ
+========================= */
+
+.connexio {
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 5.5vw;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 7vw;
+    background-color: #f3f3f1;
+}
+
+
+/* IMATGE */
+
+.connexio-image {
+    width: 100%;
+    height: 70vh;
+
+    overflow: hidden;
+}
+
+.connexio-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* TEXT */
+
+.connexio-text {
+    margin: 0 0 45px 0;
+    font-family: "p22-declaration-pro", serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+
+.connexio-text h2 {
+    margin: 0 0 45px 0;
+    font-family: "p22-declaration-pro", serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+
+.connexio-text p {
+    margin: 0 auto;
+    max-width: 470px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+     line-height: 1.25;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .connexio {
+        min-height: auto;
+
+        padding: 70px 22px 100px;
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+
+    .connexio-image {
+        height: 55vh;
+    }
+
+    .connexio-text {
+        max-width: 100%;
+    }
+
+    .connexio-text h2 {
+        font-size: 42px;
+    }
+
+    .connexio-text p {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   EL NOSTRE PROCÉS
+========================= */
+
+.proces {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 90px 4.8vw 70px;
+
+    background-color: #f3f3f1;
+}
+
+
+/* TÍTOL PETIT */
+
+.proces-titol {
+    margin: 0;
+
+    font-family: Helvetica, Arial, sans-serif;
+
+    font-size: 18px;
+    font-weight: 400;
+
+    letter-spacing: -0.02em;
+}
+
+
+/* CONTINGUT */
+
+.proces-contingut {
+    width: 100%;
+    min-height: calc(100vh - 170px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8vw;
+}
+
+
+/* FOTO */
+
+.proces-foto {
+    width: 100%;
+    max-width: 365px;
+    height: 450px;
+
+    overflow: hidden;
+}
+
+.proces-foto img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* TEXT */
+
+.proces-titol{
+    margin: 0 0 45px 0;
+    font-family: "p22-declaration-pro", serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.proces-text {
+    margin: 0 0 45px 0;
+    font-family: "p22-declaration-pro", serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.proces-text p {
+    margin: 0;
+
+    font-family: Helvetica, Arial, sans-serif;
+
+    font-size: 17px;
+    font-weight: 300;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.02em;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .proces {
+        min-height: auto;
+        padding: 70px 22px 100px;
+    }
+
+    .proces-contingut {
+        min-height: auto;
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+        margin-top: 70px;
+    }
+
+    .proces-foto {
+        width: 100%;
+        max-width: none;
+        height: 450px;
+    }
+
+    .proces-text {
+        max-width: 90%;
+    }
+
+    .proces-text p {
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================
+   FOOTER MOLL
+========================================= */
+
+.moll-footer {
+    position: relative;
+    z-index: 2;
+  
+    width: 100%;
+    padding: 65px 5% 25px;
+  
+    background: #000000;
+    color: #fff;
+  
+    font-family: Helvetica, Arial, sans-serif;
+  }
+  
+  /* PART SUPERIOR */
+  
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  
+    padding-bottom: 55px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  
+  .footer-logo {
+    color: #fff;
+    font-size: clamp(70px, 15vw, 190px);
+    font-weight: 800;
+    letter-spacing: -0.09em;
+    line-height: 0.8;
+  
+    text-decoration: none;
+  }
+  
+  .footer-slogan {
+    margin: 0;
+  
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+  
+    text-align: right;
+  }
+  
+  /* PART CENTRAL */
+  
+  .footer-middle {
+    display: grid;
+  
+    grid-template-columns: 1fr 1fr 1fr 1.6fr;
+    gap: 35px;
+  
+    padding: 55px 0 65px;
+  }
+  
+  .footer-column,
+  .footer-newsletter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .footer-column h3,
+  .footer-newsletter h3 {
+    margin: 0 0 22px;
+  
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+  }
+  
+  .footer-column a {
+    margin-bottom: 12px;
+  
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+  
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+  }
+  
+  .footer-column a:hover {
+    opacity: 0.45;
+  }
+  
+  /* NEWSLETTER */
+  
+  .footer-newsletter p {
+    margin: 0 0 20px;
+  
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .newsletter-form {
+    display: flex;
+    align-items: center;
+  
+    width: 100%;
+    max-width: 380px;
+  
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  
+  .newsletter-form input {
+    flex: 1;
+    min-width: 0;
+  
+    padding: 12px 0;
+  
+    color: #fff;
+    background: transparent;
+    border: none;
+    outline: none;
+  
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px;
+  }
+  
+  .newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+  }
+  
+  .newsletter-form button {
+    padding: 10px 0 10px 15px;
+  
+    color: #fff;
+    background: transparent;
+    border: none;
+  
+    font-size: 22px;
+    cursor: pointer;
+  
+    transition: transform 0.25s ease;
+  }
+  
+  .newsletter-form button:hover {
+    transform: translate(3px, -3px);
+  }
+  
+  /* PART INFERIOR */
+  
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  
+    padding-top: 20px;
+  
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  
+    color: rgba(255, 255, 255, 0.6);
+  
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+  
+  .footer-legal {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .footer-legal a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .footer-legal a:hover {
+    color: #fff;
+  }
+  

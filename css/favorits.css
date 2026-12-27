@@ -1,0 +1,676 @@
+/* =========================================================
+   MOLL — FAVORITS
+   Disseny coherent amb la resta de pàgines
+   ========================================================= */
+
+   :root {
+    --moll-beige: #E4D7C6;
+    --moll-black: #000000;
+    --moll-brown: #692705;
+    --moll-grey: #ABABAD;
+    --moll-olive: #BBB426;
+    --moll-blue: #0046C2;
+    --moll-orange: #FF9A00;
+    --moll-pink: #E30040;
+    --moll-paper: #F3F3F1;
+    --moll-ink: #000000;
+    --moll-muted: #71685f;
+    --moll-line: rgba(0, 0, 0, .22);
+    --moll-gutter: clamp(18px, 4vw, 64px);
+    --moll-ease: cubic-bezier(.22, .61, .36, 1);
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--moll-paper);
+    color: var(--moll-black);
+    font-family: Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  a {
+    color: inherit;
+  }
+  
+  button,
+  input {
+    font: inherit;
+  }
+  
+  /* =========================================================
+     HEADER — IDENTITAT COMPARTIDA MOLL
+     ========================================================= */
+  
+  .header {
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 60px;
+    padding: 0 var(--moll-gutter);
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .07);
+    background: rgba(243, 243, 241, .76);
+    color: #000;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, .025);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  
+  .logo-link {
+    display: flex;
+    flex: 0 0 38px;
+    align-items: center;
+    width: 38px;
+    text-decoration: none;
+  }
+  
+  .logo {
+    display: block;
+    width: 38px;
+    height: auto;
+    object-fit: contain;
+  }
+  
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.8vw, 38px);
+  }
+  
+  .nav a {
+    position: relative;
+    color: #000;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity .25s ease;
+  }
+  
+  .nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: #000;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .35s var(--moll-ease);
+  }
+  
+  .nav a:hover {
+    opacity: .6;
+  }
+  
+  .nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  
+  .nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+  
+  /* =========================================================
+     PÀGINA DE FAVORITS
+     ========================================================= */
+  
+  .favorites-page {
+    width: min(92%, 1440px);
+    margin: 0 auto;
+    padding: 145px 0 100px;
+  }
+  
+  /* CAPÇALERA */
+  
+  .favorites-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(38px, 5vw, 70px);
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--moll-line);
+  }
+  
+  .favorites-kicker {
+    margin: 0 0 20px;
+    color: var(--moll-brown);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+  
+  .favorites-heading h1 {
+    margin: 0;
+    font-size: clamp(65px, 10vw, 140px);
+    font-weight: 400;
+    line-height: .82;
+    letter-spacing: -.085em;
+  }
+  
+  .favorites-count {
+    margin: 0 0 8px;
+    color: var(--moll-muted);
+    font-size: 11px;
+    letter-spacing: .04em;
+  }
+  
+  /* GRAELLA DE PRODUCTES */
+  
+  .favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 48px;
+  }
+  
+  .favorites-grid[hidden] {
+    display: none;
+  }
+  
+  .favorite-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+  
+  /* IMATGES */
+  
+  .favorite-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #e9e7e2;
+  }
+  
+  .favorite-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--moll-ease);
+  }
+  
+  .favorite-image:hover img {
+    transform: scale(1.035);
+  }
+  
+  /* INFORMACIÓ DEL PRODUCTE */
+  
+  .favorite-info {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+    pointer-events: none;
+  }
+  
+  .favorite-info::before {
+    position: absolute;
+    z-index: 0;
+    inset: -65px -15px -15px;
+    content: "";
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, .42),
+      rgba(0, 0, 0, 0)
+    );
+    pointer-events: none;
+  }
+  
+  .favorite-info > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .favorite-name {
+    margin: 0;
+    font-size: clamp(17px, 2vw, 25px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+  
+  .favorite-price {
+    margin: 7px 0 0;
+    font-size: 11px;
+    font-weight: 400;
+  }
+  
+  /* BOTÓ ELIMINAR */
+  
+  .favorite-remove {
+    display: inline-flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 50%;
+    background: rgba(0,0,0,.08);
+    color: #fff;
+    font-size: 17px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition:
+      background .25s ease,
+      color .25s ease,
+      transform .25s ease;
+  }
+  
+  .favorite-remove:hover {
+    background: #fff;
+    color: #000;
+    transform: rotate(90deg);
+  }
+  
+  /* =========================================================
+     ESTAT SENSE FAVORITS
+     ========================================================= */
+  
+  .favorites-empty {
+    padding: 110px 20px 140px;
+    text-align: center;
+  }
+  
+  .favorites-empty[hidden] {
+    display: none;
+  }
+  
+  .favorites-empty h2 {
+    margin: 0 0 18px;
+    font-size: clamp(35px, 5vw, 62px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -.065em;
+  }
+  
+  .favorites-empty p {
+    margin: 0 0 32px;
+    color: var(--moll-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  
+  .favorites-empty a {
+    display: inline-block;
+    padding: 13px 0;
+    border: 0;
+    border-bottom: 1px solid #000;
+    border-radius: 0;
+    color: #000;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity .25s ease;
+  }
+  
+  .favorites-empty a:hover {
+    opacity: .5;
+  }
+  
+  /* =========================================================
+     FOOTER — MATEIX ESTIL QUE LA PORTADA
+     ========================================================= */
+  
+  .moll-footer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin: 0;
+    padding: clamp(60px, 8vw, 110px) var(--moll-gutter) 25px;
+    background: var(--moll-paper);
+    color: var(--moll-black);
+    font-family: Helvetica, Arial, sans-serif;
+  }
+  
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: clamp(35px, 5vw, 65px);
+    border-bottom: 1px solid rgba(0,0,0,.22);
+  }
+  
+  .footer-logo {
+    color: var(--moll-black);
+    font-size: clamp(100px, 21vw, 290px);
+    font-weight: 800;
+    line-height: .72;
+    letter-spacing: -.11em;
+    text-decoration: none;
+  }
+  
+  .footer-slogan {
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: .14em;
+    line-height: 1.9;
+    text-align: right;
+  }
+  
+  .footer-middle {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.6fr;
+    gap: clamp(20px, 3vw, 45px);
+    padding: clamp(38px, 5vw, 65px) 0;
+  }
+  
+  .footer-column,
+  .footer-newsletter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .footer-column h3,
+  .footer-newsletter h3 {
+    margin: 0 0 18px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .16em;
+  }
+  
+  .footer-column a {
+    margin-bottom: 12px;
+    color: rgba(0,0,0,.68);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color .25s ease, transform .25s ease;
+  }
+  
+  .footer-column a:hover {
+    color: #000;
+    transform: translateX(3px);
+  }
+  
+  .footer-newsletter p {
+    max-width: 290px;
+    margin: 0 0 20px;
+    color: rgba(0,0,0,.68);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  
+  .newsletter-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 380px;
+    border-bottom: 1px solid rgba(0,0,0,.45);
+  }
+  
+  .newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    outline: none;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  
+  .newsletter-form input::placeholder {
+    color: rgba(0,0,0,.48);
+  }
+  
+  .newsletter-form button {
+    padding: 10px 0 10px 15px;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform .25s ease;
+  }
+  
+  .newsletter-form button:hover {
+    transform: translate(3px,-3px);
+  }
+  
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,.18);
+    color: rgba(0,0,0,.58);
+    font-size: 9px;
+  }
+  
+  .footer-legal {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .footer-legal a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .footer-legal a:hover {
+    color: #000;
+  }
+  
+  /* =========================================================
+     TABLET
+     ========================================================= */
+  
+  @media (max-width: 900px) {
+    .favorites-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 35px;
+    }
+  
+    .footer-middle {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 42px;
+    }
+  
+    .footer-newsletter {
+      grid-column: 1 / -1;
+    }
+  }
+  
+  /* =========================================================
+     MÒBIL
+     ========================================================= */
+  
+  @media (max-width: 700px) {
+    :root {
+      --moll-gutter: 18px;
+    }
+  
+    .header {
+      height: 60px;
+      padding: 0 18px;
+    }
+  
+    .logo-link,
+    .logo {
+      width: 34px;
+      flex-basis: 34px;
+    }
+  
+    .nav {
+      gap: 11px;
+    }
+  
+    .nav a {
+      font-size: 8px;
+      letter-spacing: .07em;
+    }
+  
+    .favorites-page {
+      width: 88%;
+      padding: 118px 0 75px;
+    }
+  
+    .favorites-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+    }
+  
+    .favorites-kicker {
+      margin-bottom: 16px;
+      font-size: 8px;
+    }
+  
+    .favorites-heading h1 {
+      font-size: clamp(58px, 16vw, 88px);
+    }
+  
+    .favorites-count {
+      margin: 0;
+      font-size: 10px;
+    }
+  
+    .favorites-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 9px;
+      row-gap: 28px;
+    }
+  
+    .favorite-image {
+      aspect-ratio: 3 / 4;
+    }
+  
+    .favorite-info {
+      right: 9px;
+      bottom: 10px;
+      left: 9px;
+      gap: 6px;
+    }
+  
+    .favorite-name {
+      font-size: clamp(14px, 4vw, 19px);
+    }
+  
+    .favorite-price {
+      margin-top: 5px;
+      font-size: 10px;
+    }
+  
+    .favorite-remove {
+      flex-basis: 30px;
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+    }
+  
+    .favorites-empty {
+      padding: 75px 10px 95px;
+    }
+  
+    .favorites-empty h2 {
+      font-size: 38px;
+    }
+  
+    .moll-footer {
+      padding: 55px 18px 22px;
+    }
+  
+    .footer-top {
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 34px;
+    }
+  
+    .footer-logo {
+      font-size: clamp(112px, 29vw, 160px);
+    }
+  
+    .footer-slogan {
+      text-align: left;
+    }
+  
+    .footer-middle {
+      grid-template-columns: 1fr 1fr;
+      gap: 34px 18px;
+      padding: 38px 0;
+    }
+  
+    .footer-newsletter {
+      grid-column: 1 / -1;
+    }
+  
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+  
+    .footer-legal {
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  }
+  
+  /* PANTALLES PETITES */
+  
+  @media (max-width: 390px) {
+    .nav {
+      gap: 8px;
+    }
+  
+    .nav a {
+      font-size: 7px;
+    }
+  }
+  
+  /* ACCESSIBILITAT */
+  
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  
+    *,
+    *::before,
+    *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }

@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MOLL · Bossa</title>
+
+<link rel="stylesheet" href="css/bossa.css">
+<link rel="stylesheet" href="https://use.typekit.net/ccy2jjh.css">
+
+</head>
+
+<body class="page-bag">
+
+<main class="bag">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Principal</a> / Bossa
+    </nav>
+
+    <h1>Bossa<sup id="count">(00)</sup></h1>
+
+    <div class="bag__layout">
+
+        <!-- PRODUCTES -->
+        <section aria-label="Productes de la bossa">
+
+            <div class="section-title">
+                <h2>Productes</h2>
+            </div>
+
+            <ul class="bag-items" id="bag-items"></ul>
+
+        </section>
+
+        <!-- RESUM DE COMANDA -->
+        <aside class="summary" aria-label="Resum de comanda">
+
+            <h2>La teva comanda</h2>
+
+            <dl>
+                <div class="line">
+                    <dt>Subtotal</dt>
+                    <dd id="subtotal">0 €</dd>
+                </div>
+
+                <div class="line">
+                    <dt>Enviament</dt>
+                    <dd id="shipping">—</dd>
+                </div>
+            </dl>
+
+            <p class="bag-summary__note" id="shipping-note"></p>
+
+            <hr class="rule">
+
+            <div class="total">
+                <span>Total</span>
+                <span id="total">0 €</span>
+            </div>
+
+            <a href="pagament.html" class="finish" id="checkout">
+                Finalitzar compra
+            </a>
+
+            <a href="col·lecció.html" class="bag-summary__continue">
+                Continuar comprant
+            </a>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- JAVASCRIPT -->
+<script src="js/cart.js"></script>
+
+<script>
+const FREE_SHIPPING_FROM = 50;
+const SHIPPING_COST = 4.95;
+
+const itemsEl = document.getElementById('bag-items');
+const checkoutEl = document.getElementById('checkout');
+
+function pad(n) {
+    return String(n).padStart(2, '0');
+}
+
+function formatPrice(value) {
+    return Number(value).toLocaleString('ca-ES', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    }) + ' €';
+}
+
+function render() {
+
+    const cart = getCart();
+    itemsEl.innerHTML = '';
+
+    if (cart.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'bag-items__empty';
+        li.textContent = 'La teva bossa és buida. ';
+
+        const link = document.createElement('a');
+        link.href = 'col·lecció.html';
+        link.textContent = 'Veure la col·lecció';
+
+        li.appendChild(link);
+        itemsEl.appendChild(li);
+    }
+
+    cart.forEach((item, index) => {
+
+        const li = document.createElement('li');
+        li.className = 'bag-item';
+
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.name;
+
+        const info = document.createElement('div');
+        info.className = 'bag-item__info';
+
+        const top = document.createElement('div');
+        top.className = 'bag-item__top';
+
+        const titles = document.createElement('div');
+
+        const name = document.createElement('p');
+        name.className = 'bag-item__name';
+        name.textContent = item.name;
+
+        const ref = document.createElement('p');
+        ref.className = 'bag-item__ref';
+        ref.textContent = 'Article: ' + item.id;
+
+        titles.append(name, ref);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'bag-item__remove';
+        remove.dataset.action = 'remove';
+        remove.dataset.i = index;
+        remove.textContent = 'Eliminar';
+
+        top.append(titles, remove);
+
+        const meta = document.createElement('dl');
+        meta.className = 'bag-item__meta';
+
+        if (item.color) {
+            const row = document.createElement('div');
+
+            const dt = document.createElement('dt');
+            dt.textContent = 'Color:';
+
+            const dd = document.createElement('dd');
+            dd.textContent = item.color;
+
+            row.append(dt, dd);
+            meta.appendChild(row);
+        }
+
+        if (item.talla) {
+            const row = document.createElement('div');
+
+            const dt = document.createElement('dt');
+            dt.textContent = 'Talla:';
+
+            const dd = document.createElement('dd');
+            dd.textContent = item.talla;
+
+            row.append(dt, dd);
+            meta.appendChild(row);
+        }
+
+        const bottom = document.createElement('div');
+        bottom.className = 'bag-item__bottom';
+
+        const qty = document.createElement('div');
+        qty.className = 'item__qty';
+
+        const minus = document.createElement('button');
+        minus.type = 'button';
+        minus.dataset.action = 'minus';
+        minus.dataset.i = index;
+        minus.setAttribute('aria-label', 'Disminuir quantitat');
+        minus.textContent = '−';
+
+        const quantity = document.createElement('span');
+        quantity.textContent = item.qty;
+
+        const plus = document.createElement('button');
+        plus.type = 'button';
+        plus.dataset.action = 'plus';
+        plus.dataset.i = index;
+        plus.setAttribute('aria-label', 'Augmentar quantitat');
+        plus.textContent = '+';
+
+        qty.append(minus, quantity, plus);
+
+        const price = document.createElement('p');
+        price.className = 'bag-item__price';
+        price.textContent = formatPrice(item.price * item.qty);
+
+        bottom.append(qty, price);
+
+        info.append(top, meta, bottom);
+        li.append(img, info);
+
+        itemsEl.appendChild(li);
+    });
+
+    const units = cart.reduce((sum, item) => sum + item.qty, 0);
+
+    const subtotal = Math.round(
+        cart.reduce((sum, item) => sum + item.price * item.qty, 0) * 100
+    ) / 100;
+
+    const shipping = cart.length === 0
+        ? 0
+        : (subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_COST);
+
+    const total = Math.round((subtotal + shipping) * 100) / 100;
+
+    document.getElementById('count').textContent = '(' + pad(units) + ')';
+    document.getElementById('subtotal').textContent = formatPrice(subtotal);
+
+    document.getElementById('shipping').textContent =
+        cart.length === 0
+            ? '—'
+            : (shipping === 0 ? 'Gratuït' : formatPrice(shipping));
+
+    document.getElementById('total').textContent = formatPrice(total);
+
+    const note = document.getElementById('shipping-note');
+
+    if (cart.length > 0 && subtotal < FREE_SHIPPING_FROM) {
+        const remaining = Math.round(
+            (FREE_SHIPPING_FROM - subtotal) * 100
+        ) / 100;
+
+        note.textContent =
+            'Et falten ' + formatPrice(remaining) +
+            ' per a l’enviament gratuït.';
+    } else {
+        note.textContent = '';
+    }
+
+    checkoutEl.classList.toggle('is-disabled', cart.length === 0);
+
+    checkoutEl.setAttribute(
+        'aria-disabled',
+        cart.length === 0 ? 'true' : 'false'
+    );
+
+    updateCartCount();
+}
+
+itemsEl.addEventListener('click', e => {
+
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+
+    const cart = getCart();
+    const i = Number(btn.dataset.i);
+
+    if (!cart[i]) return;
+
+    if (btn.dataset.action === 'plus') {
+        cart[i].qty += 1;
+    }
+
+    if (btn.dataset.action === 'minus') {
+        cart[i].qty -= 1;
+    }
+
+    if (btn.dataset.action === 'remove') {
+        cart[i].qty = 0;
+    }
+
+    saveCart(cart.filter(item => item.qty > 0));
+    render();
+});
+
+checkoutEl.addEventListener('click', e => {
+    if (getCart().length === 0) {
+        e.preventDefault();
+    }
+});
+
+render();
+</script>
+
+
+
+<!-- =========================================
+     FOOTER MOLL
+========================================= -->
+
+<footer class="moll-footer">
+
+    <div class="footer-top">
+  
+        <a href="#" class="footer-logo">MOLL</a>
+  
+        <p class="footer-slogan">
+            ESTIU TOT L’ANY.<br>
+            MADE IN MEDITERRÀNIA.
+        </p>
+  
+    </div>
+  
+    <div class="footer-middle">
+  
+        <div class="footer-column">
+            <h3>EXPLORA</h3>
+            <a href="#colleccio">Col·lecció</a>
+            <a href="#banyadors">Banyadors</a>
+            <a href="#accessoris">Accessoris</a>
+            <a href="#marca">La marca</a>
+        </div>
+  
+        <div class="footer-column">
+            <h3>AJUDA</h3>
+            <a href="#">Contacte</a>
+            <a href="#">Enviaments i devolucions</a>
+            <a href="#">Guia de talles</a>
+            <a href="#">Preguntes freqüents</a>
+        </div>
+  
+        <div class="footer-column">
+            <h3>SEGUEIX-NOS</h3>
+            <a href="https://www.instagram.com/" target="_blank">Instagram ↗</a>
+            <a href="https://www.pinterest.com/" target="_blank">Pinterest ↗</a>
+        </div>
+  
+        <div class="footer-newsletter">
+            <h3>UNA MICA DE MOLL A LA TEVA SAFATA</h3>
+            <p>
+                Novetats, moments d'estiu i coses boniques.
+            </p>
+  
+            <form class="newsletter-form">
+                <input
+                    type="email"
+                    placeholder="El teu correu electrònic"
+                    aria-label="El teu correu electrònic"
+                    required
+                >
+                <button type="submit">↗</button>
+            </form>
+        </div>
+  
+    </div>
+  
+    <div class="footer-bottom">
+  
+        <span>© MOLL 2026</span>
+  
+        <span>ESTIU TOT L’ANY</span>
+  
+        <div class="footer-legal">
+            <a href="#">Privacitat</a>
+            <a href="#">Cookies</a>
+            <a href="#">Condicions</a>
+        </div>
+  
+    </div>
+  
+  </footer>
+
+</body>
+</html>

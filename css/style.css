@@ -1,0 +1,868 @@
+/* =========================================================
+   MOLL — HOMEPAGE EDITORIAL
+   Direcció: editorial mediterrània, sofisticada i viva.
+   Paleta original preservada; els colors intensos són accents.
+   ========================================================= */
+
+:root {
+  --moll-beige: #E4D7C6;
+  --moll-black: #000000;
+  --moll-brown: #692705;
+  --moll-grey: #ABABAD;
+  --moll-olive: #BBB426;
+  --moll-blue: #0046C2;
+  --moll-orange: #FF9A00;
+  --moll-pink: #E30040;
+
+  --moll-paper: #F3F3F1;
+  --moll-ink: #000000;
+  --moll-muted: #71685f;
+  --moll-line: rgba(0, 0, 0, .22);
+  --moll-gutter: clamp(18px, 4vw, 64px);
+  --moll-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  width: 100%;
+  margin: 0;
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--moll-paper);
+  color: var(--moll-ink);
+  font-family: Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* 01 — PORTADA */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: auto;
+  background: var(--moll-beige) url("imatges/sorra 2.jpg") center / cover no-repeat;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.12), transparent 22%, transparent 76%, rgba(0,0,0,.08));
+}
+
+#water {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#water:focus-visible { outline: 0; }
+
+#error {
+  position: fixed;
+  z-index: 130;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 2px;
+  background: var(--moll-beige);
+  color: var(--moll-black);
+  font: 14px/1.5 Helvetica, Arial, sans-serif;
+}
+
+/* 02 — HEADER
+   Glass effect fi, sempre per sobre de les imatges i del contingut.
+   Es manté visible en fer scroll i conserva exactament el mateix estil.
+*/
+.header {
+  position: fixed;
+  z-index: 99999;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 62px;
+  padding: 0 var(--moll-gutter);
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+  background: rgba(243, 243, 241, .76);
+  color: #000000;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, .025);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.brand-name {
+  display: flex;
+  align-items: center;
+  width: 38px;
+  text-decoration: none;
+}
+
+.brand-name img {
+  display: block;
+  width: 38px;
+  height: auto;
+  object-fit: contain;
+  filter: none;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.8vw, 38px);
+}
+
+.navigation a {
+  position: relative;
+  color: #000000;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity .25s ease, color .25s ease;
+}
+
+.navigation a::after {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--moll-black);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .35s var(--moll-ease);
+}
+
+.navigation a:hover { opacity: .62; }
+.navigation a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.bag-count { font-size: 9px; opacity: .7; }
+
+/* 03 — CAMPANYA: composició editorial */
+.moll-campaign-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(280px, .78fr);
+  gap: clamp(12px, 1.5vw, 22px);
+  width: calc(100% - (var(--moll-gutter) * 2));
+  min-height: 0;
+  height: clamp(480px, 57vw, 760px);
+  margin: clamp(28px, 5vw, 76px) auto clamp(90px, 12vw, 170px);
+  overflow: visible;
+}
+
+.campaign-hero-image {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--moll-grey);
+}
+
+.campaign-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1.2s var(--moll-ease);
+}
+.campaign-hero-image:hover img { transform: scale(1.035); }
+
+.campaign-hero-content {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-width: 0;
+  height: 100%;
+  padding: clamp(24px, 4vw, 58px);
+  background: transparent;
+  color: var(--moll-black);
+}
+
+.campaign-hero-text {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 390px;
+  margin-bottom: 5%;
+}
+
+.campaign-hero-title {
+  margin: 0 0 clamp(22px, 3vw, 38px);
+  font-size: clamp(48px, 7.3vw, 108px);
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.085em;
+}
+
+.campaign-hero-description {
+  max-width: 260px;
+  margin: 0 0 28px;
+  color: var(--moll-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.campaign-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--moll-black);
+  background: transparent;
+  color: var(--moll-black);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-decoration: none;
+  transition: color .25s ease, border-color .25s ease, gap .3s ease;
+}
+.campaign-hero-button::after { content: "↗"; font-size: 14px; }
+.campaign-hero-button:hover {
+  gap: 26px;
+  border-color: var(--moll-black);
+  color: var(--moll-black);
+}
+
+/* 04 — VÍDEO / PAUSA CINEMATOGRÀFICA */
+.moll-video {
+  position: relative;
+  width: calc(100% - (var(--moll-gutter) * 2));
+  height: clamp(260px, 48vw, 680px);
+  margin: 0 auto clamp(100px, 13vw, 180px);
+  overflow: hidden;
+  background: var(--moll-brown);
+}
+
+.moll-video-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.moll-video::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.12), transparent 40%, rgba(0,0,0,.24));
+}
+
+.moll-video::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  content: "MOLL";
+  color: rgba(255,255,255,.94);
+  font-size: clamp(72px, 17vw, 230px);
+  font-weight: 600;
+  letter-spacing: -.105em;
+  pointer-events: none;
+  text-shadow: 0 2px 30px rgba(0,0,0,.12);
+  transition: letter-spacing .8s var(--moll-ease);
+}
+.moll-video:hover::after { letter-spacing: -.07em; }
+
+.moll-video-caption {
+  position: absolute;
+  z-index: 3;
+  right: 3%;
+  bottom: 22px;
+  left: 3%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.3);
+  pointer-events: none;
+}
+
+/* 05 — CATEGORIES / DIRECTORI VISUAL */
+.moll-category-directory {
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 0 var(--moll-gutter) clamp(100px, 14vw, 190px);
+  overflow: visible;
+  background: var(--moll-paper);
+}
+
+.directory-heading {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 0 clamp(38px, 6vw, 82px) 15%;
+}
+
+.moll-categories-kicker {
+  margin: 0 0 22px;
+  color: var(--moll-brown);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.directory-heading h2 {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(42px, 7.2vw, 104px);
+  font-weight: 400;
+  line-height: .94;
+  letter-spacing: -.085em;
+}
+
+.directory-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(28px, 7vw, 110px);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.directory-links {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.directory-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 0;
+  border-top: 1px solid var(--moll-line);
+  color: var(--moll-black);
+  font-size: clamp(20px, 2.2vw, 31px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  text-decoration: none;
+  transition: padding .35s var(--moll-ease), color .25s ease;
+}
+.directory-links a:last-of-type { border-bottom: 1px solid var(--moll-line); }
+.directory-links a span:last-child {
+  color: var(--moll-brown);
+  font-size: 17px;
+  transition: transform .3s ease, color .3s ease;
+}
+.directory-links a:hover {
+  padding-left: 10px;
+  color: var(--moll-black);
+}
+.directory-links a:hover span:last-child {
+  color: var(--moll-black);
+  transform: translate(4px, -4px);
+}
+
+.directory-links p {
+  max-width: 240px;
+  margin: 28px 0 0;
+  color: var(--moll-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.directory-image {
+  position: relative;
+  display: block;
+  min-height: clamp(380px, 48vw, 650px);
+  overflow: hidden;
+  background: var(--moll-grey);
+  text-decoration: none;
+}
+.directory-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--moll-ease), filter .5s ease;
+}
+.directory-image:hover img { transform: scale(1.045); }
+.directory-image span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 17px 20px;
+  background: var(--moll-beige);
+  color: var(--moll-black);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  transition: background .3s ease, color .3s ease;
+}
+.directory-image:hover span { background: var(--moll-black); color: #fff; }
+
+/* 06 — UNIVERS MOLL / FOTOGRAFIA + 3D */
+/* 06 — UNIVERS MOLL / FOTO A PANTALLA COMPLETA + 3D CENTRAT */
+.moll-split-feature {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  margin: 0 0 clamp(80px, 10vw, 130px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #E4D7C6;
+}
+
+/* La fotografia passa a ser el fons de tota la secció */
+.split-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.split-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Capa transparent que allotja l'objecte 3D al centre */
+.split-content {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+#moll3d-scene {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.moll-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.split-label {
+  position: absolute;
+  z-index: 3;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.4);
+  pointer-events: none;
+}
+
+#moll-camera {
+  position: absolute;
+  display: none;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 07 — GALERIA / CARRUSEL HORITZONTAL REAL */
+.moll-new {
+  width: 100%;
+  padding: clamp(65px, 9vw, 120px) var(--moll-gutter) clamp(80px, 10vw, 130px);
+  overflow: hidden;
+  background: var(--moll-paper);
+  color: var(--moll-black);
+}
+
+.moll-new-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto 34px;
+}
+.moll-new-title-wrap { max-width: 800px; }
+.moll-new-title-wrap h2 {
+  margin: 0;
+  font-size: clamp(36px, 6.5vw, 88px);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.08em;
+}
+.moll-new-controls { display: flex; align-items: center; gap: 9px; }
+.moll-new-count {
+  margin-right: 14px;
+  color: rgba(0,0,0,.58);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+.moll-new-arrow {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid rgba(0,0,0,.35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--moll-black);
+  font: inherit;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+}
+.moll-new-arrow:hover {
+  border-color: var(--moll-black);
+  background: var(--moll-black);
+  color: var(--moll-black);
+  transform: translateY(-2px);
+}
+
+.moll-new-track {
+  display: flex;
+  gap: clamp(10px, 1.2vw, 18px);
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.moll-new-track::-webkit-scrollbar { display: none; }
+.moll-new-track:active { cursor: grabbing; }
+.moll-new-card {
+  flex: 0 0 clamp(240px, 31vw, 460px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.moll-new-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #333;
+}
+.moll-new-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s var(--moll-ease), filter .5s ease;
+}
+.moll-new-card:hover .moll-new-image img { transform: scale(1.045); }
+.moll-new-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 11px;
+  color: rgba(0,0,0,.58);
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+/* 08 — FOOTER */
+.moll-footer {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: clamp(60px, 8vw, 110px) var(--moll-gutter) 25px;
+  background: var(--moll-paper);
+  color: var(--moll-black);
+}
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  padding-bottom: clamp(35px, 5vw, 65px);
+  border-bottom: 1px solid rgba(0,0,0,.22);
+}
+.footer-logo {
+  color: var(--moll-black);
+  font-size: clamp(100px, 21vw, 290px);
+  font-weight: 800;
+  line-height: .72;
+  letter-spacing: -.11em;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+.footer-logo:hover { color: var(--moll-black); }
+.footer-slogan {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: .14em;
+  line-height: 1.9;
+  text-align: right;
+}
+.footer-middle {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.6fr;
+  gap: clamp(20px, 3vw, 45px);
+  padding: clamp(38px, 5vw, 65px) 0;
+}
+.footer-column, .footer-newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer-column h3, .footer-newsletter h3 {
+  margin: 0 0 18px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+.footer-column a {
+  margin-bottom: 12px;
+  color: rgba(0,0,0,.68);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color .25s ease, transform .25s ease;
+}
+.footer-column a:hover { color: var(--moll-black); transform: translateX(3px); }
+.footer-newsletter p {
+  max-width: 290px;
+  margin: 0 0 20px;
+  color: rgba(0,0,0,.68);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.newsletter-form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 380px;
+  border-bottom: 1px solid rgba(0,0,0,.45);
+}
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  outline: none;
+  border: 0;
+  background: transparent;
+  color: var(--moll-black);
+  font-family: inherit;
+  font-size: 13px;
+}
+.newsletter-form input::placeholder { color: rgba(0,0,0,.48); }
+.newsletter-form button {
+  padding: 10px 0 10px 15px;
+  border: 0;
+  background: transparent;
+  color: var(--moll-black);
+  font-size: 22px;
+  cursor: pointer;
+  transition: color .25s ease, transform .25s ease;
+}
+.newsletter-form button:hover { color: var(--moll-black); transform: translate(3px,-3px); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0,0,0,.18);
+  color: rgba(0,0,0,.58);
+  font-size: 9px;
+}
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { color: inherit; text-decoration: none; }
+.footer-legal a:hover { color: var(--moll-black); }
+
+/* 09 — DETALLS D'INTERACCIÓ I ACCESSIBILITAT */
+a:focus-visible, button:focus-visible, input:focus-visible,
+.moll-new-track:focus-visible {
+  outline: 2px solid var(--moll-blue);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .campaign-hero-text { animation: moll-rise .9s .12s both var(--moll-ease); }
+  .directory-heading { animation: moll-rise .8s both var(--moll-ease); }
+}
+@keyframes moll-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .moll-campaign-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, .85fr);
+    height: clamp(430px, 65vw, 590px);
+  }
+  .directory-heading { margin-left: 5%; }
+  .directory-layout { gap: 30px; }
+  .moll-new-card { flex-basis: clamp(230px, 42vw, 350px); }
+  .footer-middle { grid-template-columns: 1fr 1fr; row-gap: 42px; }
+  .footer-newsletter { grid-column: 1 / -1; }
+}
+
+/* MÒBIL */
+@media (max-width: 700px) {
+  :root { --moll-gutter: 18px; }
+
+  .hero { min-height: 520px; }
+  .header { height: 50px; padding: 0 18px; }
+  .brand-name, .brand-name img { width: 34px; }
+  .navigation { gap: 11px; }
+  .navigation a { font-size: 8px; letter-spacing: .07em; }
+  .bag-count { font-size: 8px; }
+  .moll-campaign-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+    width: calc(100% - 24px);
+    height: auto;
+    margin: 18px auto 85px;
+  }
+  .campaign-hero-image { height: 112vw; max-height: 570px; }
+  .campaign-hero-content {
+    min-height: 310px;
+    padding: 38px 12px 18px;
+  }
+  .campaign-hero-text { max-width: 100%; margin: 0; }
+  .campaign-hero-title { font-size: clamp(54px, 14vw, 82px); }
+  .campaign-hero-description { max-width: 250px; font-size: 11px; }
+
+  .moll-video {
+    width: calc(100% - 24px);
+    height: 72vw;
+    min-height: 230px;
+    margin-bottom: 85px;
+  }
+  .moll-video-caption { right: 14px; bottom: 14px; left: 14px; font-size: 7px; }
+
+  .moll-category-directory { padding: 0 18px 90px; }
+  .directory-heading { margin: 0 0 34px; }
+  .moll-categories-kicker { margin-bottom: 16px; }
+  .directory-heading h2 { font-size: clamp(43px, 12vw, 68px); }
+  .directory-layout { grid-template-columns: 1fr; gap: 30px; }
+  .directory-links { order: 2; }
+  .directory-image { order: 1; min-height: 112vw; }
+  .directory-links a { padding: 14px 0; font-size: 24px; }
+  .directory-links p { margin-top: 20px; }
+
+  .moll-split-feature {
+    display: block;
+    width: 100%;
+    height: 100svh;
+    min-height: 520px;
+    margin: 0 0 85px;
+  }
+  .split-image, .split-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .split-image, .split-content { height: auto; min-height: 0; }
+  .split-label { bottom: 16px; left: 16px; }
+
+  .moll-new { padding: 62px 18px 75px; }
+  .moll-new-header { align-items: flex-end; gap: 12px; margin-bottom: 24px; }
+  .moll-new-title-wrap h2 { font-size: clamp(38px, 10vw, 58px); }
+  .moll-new-controls { gap: 6px; }
+  .moll-new-count { display: none; }
+  .moll-new-arrow { width: 36px; height: 36px; font-size: 16px; }
+  .moll-new-card { flex-basis: 78vw; }
+  .moll-new-image { aspect-ratio: 4 / 5; }
+
+  .moll-footer { padding: 55px 18px 22px; }
+  .footer-top { flex-direction: column; gap: 28px; padding-bottom: 34px; }
+  .footer-logo { font-size: clamp(112px, 29vw, 160px); }
+  .footer-slogan { text-align: left; }
+  .footer-middle { grid-template-columns: 1fr 1fr; gap: 34px 18px; padding: 38px 0; }
+  .footer-newsletter { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .footer-legal { flex-wrap: wrap; gap: 14px; }
+}
+
+@media (max-width: 390px) {
+  .navigation { gap: 8px; }
+  .navigation a { font-size: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =================================
+   MOLL — BOUNCING DVD LOGO
+================================= */
+
+#moll-bouncing-logo {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  pointer-events: none;
+  background: transparent;
+}
